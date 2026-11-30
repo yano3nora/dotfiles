@@ -1,4 +1,7 @@
 {
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
   "chat.disableAIFeatures": true,
   "comments.openView": "never",
   "diffEditor.ignoreTrimWhitespace": false,
@@ -54,6 +57,7 @@
   "python.languageServer": "Pylance",
   "python.terminal.activateEnvironment": false,
   "search.quickOpen.includeHistory": false,
+  "security.workspace.trust.untrustedFiles": "open",
   "telemetry.telemetryLevel": "off",
   "terminal.integrated.allowChords": false,
   "terminal.integrated.confirmOnExit": "always",
@@ -62,9 +66,9 @@
   "terminal.integrated.fontSize": 12,
   "terminal.integrated.initialHint": false,
   "terminal.integrated.stickyScroll.enabled": false,
-  "window.commandCenter": false,
   "window.newWindowDimensions": "inherit",
-  "window.titleBarStyle": "native",
+  "window.titleBarStyle": "custom",
+  "workbench.activityBar.location": "hidden",
   "workbench.colorCustomizations": {
     "terminal.background": "#111111"
   },
@@ -75,15 +79,11 @@
   "workbench.editor.focusRecentEditorAfterClose": false,
   "workbench.editor.openPositioning": "left",
   "workbench.editor.useModal": "off",
-  "workbench.layoutControl.enabled": false,
   "workbench.secondarySideBar.defaultVisibility": "hidden",
   "workbench.settings.enableNaturalLanguageSearch": false,
   "workbench.startupEditor": "none",
   "workbench.statusBar.visible": true,
   "workbench.tree.indent": 15,
-  "[jsonc]": {
-    "editor.defaultFormatter": "vscode.json-language-features"
-  },
-  "workbench.activityBar.location": "hidden",
-  "security.workspace.trust.untrustedFiles": "open"
+  "workbench.browser.showInTitleBar": true,
+  "window.commandCenter": false
 }
