@@ -192,12 +192,12 @@
   },
   {
     "key": "ctrl+[",
-    "command": "workbench.action.terminal.focusNext",
+    "command": "workbench.action.terminal.focusNextPane",
     "when": "terminalFocus",
   },
   {
     "key": "ctrl+]",
-    "command": "workbench.action.terminal.focusPrevious",
+    "command": "workbench.action.terminal.focusPreviousPane",
     "when": "terminalFocus",
   },
   // エディタフォーカス + エディタグループの first / last 移動
@@ -220,12 +220,7 @@
     "key": "ctrl+shift+]",
     "command": "workbench.action.decreaseViewWidth",
   },
-  // ターミナルへのフォーカス + 同一 pane 内移動
-  {
-    "key": "ctrl+[BracketLeft]",
-    "command": "workbench.action.terminal.focusNextPane",
-  },
-  // ターミナルの最大化トグル
+  // ターミナル起動・最大化
   {
     "key": "ctrl+shift+[BracketLeft]",
     "command": "workbench.action.toggleMaximizedPanel",
@@ -233,7 +228,7 @@
   },
   // エディタ・ターミナル分割
   {
-    "key": "cmd+shift+t",
+    "key": "ctrl+shift+t",
     "command": "workbench.action.terminal.split",
     "when": "terminalFocus",
   },
