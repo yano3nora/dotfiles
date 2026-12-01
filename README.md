@@ -20,6 +20,7 @@ macOS 用の個人 dotfiles。
 ├ macos/               … macOS 側の設定メモ (defaults / launchctl / ショートカット)
 ├ mise/                … global mise 設定
 ├ project/             … 新規 project 用テンプレート
+├ rex/                 … Rex 設定
 ├ vscode/              … VSCode 設定
 ├ windows/             … Windows サブ機の設定 (コピー script / gitconfig / mise / レジストリメモ)
 └ zsh/                 … zsh 設定
@@ -67,7 +68,7 @@ reload
 - `~/.config/coda/bindings.json` -> `coda/bindings.json`
 - `~/.config/coda/generated/vscode-bindings.json` -> `coda/generated/vscode-bindings.json`
 - `~/.local/bin/*` -> `bin/*`
-- VSCode / Ghostty / LazyGit / leaf / gistan / gh 設定
+- VSCode / Ghostty / Rex / LazyGit / leaf / gistan / gh 設定
 - `~/.codex/AGENTS.md` -> `ai/CLAUDE.md`
 - `~/.claude/CLAUDE.md` -> `ai/CLAUDE.md`
 - `~/.claude/skills/*`, `~/.codex/skills/*` -> `ai/skills/yano3nora/skills/*` (submodule)
@@ -148,6 +149,7 @@ push / publish は人間が判断して実行する。
 - [`vscode/README.md`](vscode/README.md)
 - [`gh/README.md`](gh/README.md)
 - [`ghostty/README.md`](ghostty/README.md)
+- [`rex/README.md`](rex/README.md)
 - [`lazygit/README.md`](lazygit/README.md)
 - [`leaf/README.md`](leaf/README.md)
 - [`gistan/README.md`](gistan/README.md)
