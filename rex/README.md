@@ -6,11 +6,7 @@ Rex terminal の設定。
 
 Managed file:
 
-- `init.lua` - shortcut と、閉じる前の確認
-
-`cmd+w` は tab を、`cmd+q` は Rex を、確認を出してから閉じる。
-メニューやボタンで閉じた場合は確認が出ない。
-理由: Rex に確認の設定がなく、init.lua はキー入力だけを差し替える。
+- `init.lua` - shortcut
 
 `dots link` で `~/.config/rex/init.lua` へ symlink する。
 
