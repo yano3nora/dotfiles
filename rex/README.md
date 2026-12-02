@@ -28,8 +28,8 @@ Rex は config の変更を監視しない。`init.lua` を変えたら `rex con
 GUI の場合は Settings > Terminal > Typography で同じ値を設定する。
 
 ```sh
-# フォントサイズ: 13pt (適用日: 2026-12-01)
-rex do client.setting.terminal.typography.size value=13
+# フォントサイズ: 14pt (適用日: 2026-12-01)
+rex do client.setting.terminal.typography.size value=14
 # 戻し方: 既定値に戻す
 rex do client.setting.terminal.typography.size reset=true
 ```
