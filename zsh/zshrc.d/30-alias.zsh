@@ -7,6 +7,7 @@ alias ls="ls -a -G"
 alias rm="trash"
 alias reload="exec $SHELL -l"
 alias chrome='open -a "Google Chrome"'
+alias brw="terminal-browser"
 alias cdw="cd ~/Downloads"
 alias cdg="cd ~/git"
 alias cdd="cd ~/git/yano3nora/dotfiles"

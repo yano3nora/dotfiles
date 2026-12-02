@@ -46,6 +46,7 @@ cask "postman"
 cask "charles"
 cask "figma"
 cask "firefox"
+cask "terminal-browser"  # 30-alias.zsh の brw。Electron 入りで重いので mise でなく cask
 cask "obs"
 cask "keycastr"
 cask "imageoptim"
