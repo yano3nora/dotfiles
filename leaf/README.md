@@ -4,11 +4,12 @@
 
 leaf configuration managed by this repository.
 
-Managed file:
+Managed files:
 
 - `config.toml`
+- `themes/ocean-clear.toml`
 
-`dots link` links it into the XDG config path.
+`dots link` links them into the XDG config path.
 
 ## Getting Started
 
@@ -26,8 +27,11 @@ Config path:
 
 Current config uses:
 
-- `ocean` theme
-- `vim +{$line} {$path}` as Ctrl+E editor
+- `themes/ocean-clear.toml` theme
+    - It is the `ocean` theme with a transparent background.
+    - `"reset"` uses the terminal default background, so terminal opacity shows through.
+    - It is set by path. Reason: leaf 1.28 does not look up theme names in `themes/`.
+- `coda +{$line} {$path}` as Ctrl+E editor
 - file watch mode enabled
 
 ## Important Commands

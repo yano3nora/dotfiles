@@ -1,0 +1,7 @@
+# ocean theme with the terminal background shown through.
+# "reset" means the terminal default background color.
+base = "ocean"
+
+[ui]
+content_bg = "reset"
+toc_bg = "reset"

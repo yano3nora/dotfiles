@@ -189,6 +189,7 @@ link_all() {
   link_path "$DOTFILES_ROOT/lazygit/config.yml" "$HOME/Library/Application Support/lazygit/config.yml"
   link_path "$DOTFILES_ROOT/rex/init.lua" "$HOME/.config/rex/init.lua"
   link_path "$DOTFILES_ROOT/leaf/config.toml" "$HOME/.config/leaf/config.toml"
+  link_path "$DOTFILES_ROOT/leaf/themes/ocean-clear.toml" "$HOME/.config/leaf/themes/ocean-clear.toml"
   link_path "$DOTFILES_ROOT/gistan/config.toml" "$HOME/.config/gistan/config.toml"
   link_path "$DOTFILES_ROOT/gh/config.yml" "$HOME/.config/gh/config.yml"
   link_path "$DOTFILES_ROOT/ai/CLAUDE.md" "$HOME/.codex/AGENTS.md"

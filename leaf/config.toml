@@ -4,7 +4,7 @@
 # Color theme.
 # Built-in themes: arctic, forest, ocean, solarized-dark
 # Relative paths are resolved from this config file's directory.
-theme = "ocean"
+theme = "themes/ocean-clear.toml"
 
 # Default editor for Ctrl+E.
 # {$line} and {$path} are expanded by leaf to the current source position.
