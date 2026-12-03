@@ -128,17 +128,18 @@ dots mcp off    # 全部 off
 
 `codex` は Claude Code の sandbox 内では起動に失敗する。
 `m365xl` は sandbox 内では Microsoft への通信を拒否される。
+`gsheet` は sandbox 内では `googleapis.com` への通信を拒否される。
 `~/.claude/settings.json` は repo 管理しないので、次を手動で維持する:
 
 ```json
 {
   "sandbox": {
-    "excludedCommands": ["codex *", "m365xl *"]
+    "excludedCommands": ["codex *", "m365xl *", "gsheet *"]
   }
 }
 ```
 
-- 一致はコマンド文字列全体が `codex …` や `m365xl …` のときだけ。`cd` / パイプ / `&&` / リダイレクトで包むと sandbox 内で起動して失敗する
+- 一致はコマンド文字列全体が `codex …` や `m365xl …`、`gsheet …` のときだけ。`cd` / パイプ / `&&` / リダイレクトで包むと sandbox 内で起動して失敗する
 - `dangerouslyDisableSandbox` は採らない。理由: auto mode の classifier に止められる
 
 ## Claude Code 待ち状態の通知音 (`hooks`)
