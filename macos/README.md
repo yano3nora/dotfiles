@@ -149,6 +149,24 @@ killall SystemUIServer
 - 更新: 現行機で変えたら `defaults export com.apple.symbolichotkeys - > macos/symbolichotkeys.plist`
 - 適用日: 2026-09-23 (M1 の実機から export。cmd+shift+3 / 4 は off、cmd+shift+5 は default の on。shift 付きのスローモーション版 34 / 35 / 37 / 80 / 82 は GUI から消せないので `defaults write ... -dict-add` で off にした)
 
+### ファイルの関連付け
+
+- 目的: `.json` を VSCode で開く。Firefox を入れると Firefox が既定になる
+- コマンド:
+    ```sh
+    swift - <<'EOF'
+    import AppKit
+    let ws = NSWorkspace.shared
+    let app = ws.urlForApplication(withBundleIdentifier: "com.microsoft.VSCode")!
+    let sem = DispatchSemaphore(value: 0)
+    ws.setDefaultApplication(at: app, toOpen: .json) { err in print(err ?? "ok"); sem.signal() }
+    sem.wait()
+    EOF
+    ```
+- 注意: `LSSetDefaultRoleHandlerForContentType` は成功を返すが反映されない。理由: macOS 26 で確認した挙動
+- 戻し方: Finder で `.json` を「情報を見る」→「このアプリケーションで開く」→「すべてを変更」
+- 適用日: 2026-12-03 (M1)
+
 ### GUI でしか設定できないもの
 
 - 修飾キー: Caps Lock → 右 Command (システム設定 → キーボード → キーボードショートカット → 修飾キー)。キーボードごとの設定なので `defaults` では持ち越せない
