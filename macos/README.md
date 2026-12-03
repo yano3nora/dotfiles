@@ -102,7 +102,7 @@ defaults write com.apple.WindowManager HideDesktop -bool true
 killall Finder
 ```
 
-### メニューバー / アクセシビリティ / スクリーンショット
+### メニューバー / スクリーンショット
 
 ```sh
 # 時計: 24 時間 + 秒 + 曜日、日付は常に表示 (ShowDate: 0 = 空きがあれば, 1 = 常に, 2 = しない)
@@ -110,8 +110,6 @@ defaults write com.apple.menuextra.clock Show24Hour -bool true
 defaults write com.apple.menuextra.clock ShowSeconds -bool true
 defaults write com.apple.menuextra.clock ShowDayOfWeek -bool true
 defaults write com.apple.menuextra.clock ShowDate -int 1
-# アクセシビリティ (透明度を下げる / ポインタサイズは GUI の方が確実)
-defaults write com.apple.universalaccess reduceTransparency -bool true
 # スクリーンショット: ~/Downloads に選択範囲で保存。name を空にして「スクリーンショット」の接頭辞を外す (日付の書式は変えられない)
 defaults write com.apple.screencapture location -string "$HOME/Downloads"
 defaults write com.apple.screencapture name -string ""
@@ -120,6 +118,14 @@ killall SystemUIServer
 ```
 
 メニューバーの表示項目 (Wi-Fi / Bluetooth / Siri / Spotlight など) は macOS 26 では `defaults` の key が安定しないので GUI で設定する (下記 GUI 項)。
+
+### ウインドウの透過
+
+- 目的: アプリのウインドウを透過できるようにする。
+- 設定場所: システム設定 → アクセシビリティ → ディスプレイ。
+- 設定値: 「透明度を下げる」をオフにする。
+- 戻し方: 「透明度を下げる」をオンにする。
+- 適用日: 2026-12-03
 
 ### 電源
 

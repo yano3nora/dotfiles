@@ -31,11 +31,7 @@ macos-titlebar-style = tabs
 macos-option-as-alt = true
 macos-titlebar-proxy-icon = hidden
 
-# クイックターミナル
-keybind = global:ctrl+bracket_left=toggle_quick_terminal
-quick-terminal-position = bottom
-quick-terminal-screen = macos-menu-bar
-quick-terminal-autohide = false
+# クイックターミナルは Rex を使う。rex/README.md を参照。
 
 # ペイン分割
 keybind = cmd+t=new_split:down
