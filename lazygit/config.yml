@@ -7,6 +7,8 @@ os:
   editInTerminal: true
 gui:
   mouseEvents: true
+  # LANG=ja_JP の端末でも英語にする。理由: 設定名を公式 docs と揃えるため。
+  language: 'en'
 git:
   autoFetch: false
   # autoRefresh: false
