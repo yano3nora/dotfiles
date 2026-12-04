@@ -1,9 +1,10 @@
 {
-  "terminal.integrated.enableImages": true,
   "[jsonc]": {
     "editor.defaultFormatter": "vscode.json-language-features"
   },
   "chat.disableAIFeatures": true,
+  "claudeCode.attachOpenFile": false,
+  "claudeCode.attachSelection": false,
   "comments.openView": "never",
   "diffEditor.ignoreTrimWhitespace": false,
   "editor.acceptSuggestionOnCommitCharacter": false,
@@ -63,13 +64,16 @@
   "terminal.integrated.allowChords": false,
   "terminal.integrated.confirmOnExit": "always",
   "terminal.integrated.cursorBlinking": true,
+  "terminal.integrated.enableImages": true,
   "terminal.integrated.fontFamily": "MesloLGS NF",
   "terminal.integrated.fontSize": 12,
   "terminal.integrated.initialHint": false,
   "terminal.integrated.stickyScroll.enabled": false,
+  "window.commandCenter": false,
   "window.newWindowDimensions": "inherit",
   "window.titleBarStyle": "custom",
   "workbench.activityBar.location": "hidden",
+  "workbench.browser.showInTitleBar": true,
   "workbench.colorCustomizations": {
     "terminal.background": "#111111"
   },
@@ -84,7 +88,5 @@
   "workbench.settings.enableNaturalLanguageSearch": false,
   "workbench.startupEditor": "none",
   "workbench.statusBar.visible": true,
-  "workbench.tree.indent": 15,
-  "workbench.browser.showInTitleBar": true,
-  "window.commandCenter": false
+  "workbench.tree.indent": 15
 }
