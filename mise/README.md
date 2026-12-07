@@ -76,7 +76,7 @@ Then check whether old PATH entries remain in `zsh/zshrc.d/10-tool.zsh`.
 
 ## Homebrew migration status
 
-Daily CLIs are moved to mise whenever a prebuilt binary is available. The remaining Homebrew formulae live in the root `Brewfile` and are limited to build / OS dependent tools (`ffmpeg`, `imagemagick`, `trash`, `zip`, `convmv`, ...), GUI apps, and fonts.
+Daily CLIs are moved to mise whenever a prebuilt binary is available. The remaining Homebrew formulae live in the root `Brewfile` and are limited to build / OS dependent tools (`ffmpeg`, `imagemagick`, `zip`, `convmv`, ...), GUI apps, and fonts.
 
 Moved to mise:
 
@@ -86,7 +86,7 @@ Moved to mise:
 
 Kept in Homebrew (see `Brewfile`):
 
-- `trash`, `zip`, `convmv`, `coreutils`, `ffmpeg`, `imagemagick`, `ghostscript`, `exiftool`, `wget`, `btop`, `pv`
+- `zip`, `convmv`, `coreutils`, `ffmpeg`, `imagemagick`, `ghostscript`, `exiftool`, `wget`, `btop`, `pv`
 
 Not managed (install individually when needed): `php`, `git-lfs`, GNU `grep`.
 

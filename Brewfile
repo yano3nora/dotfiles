@@ -3,7 +3,7 @@
 # 方針: 必要になった時に個別に入れるもの (php, git-lfs, 各種 SDK など) はここに書かない。
 
 # CLI (bin/ や zsh/ から使う、mise に無い / build 依存が重いもの)
-# trash は macOS 26 が /usr/bin/trash を標準搭載したので formula 不要 (30-alias.zsh の rm はそれを使う)
+# trash は macOS 26 が /usr/bin/trash を標準搭載したので formula 不要 (手作業の削除で使う)
 brew "zip"         # bin/safezip
 brew "convmv"      # bin/safezip
 brew "coreutils"   # bin/isodate (gdate) と timeout。gnubin は PATH に足さず、macOS と重複する物は g 付きで呼ぶ

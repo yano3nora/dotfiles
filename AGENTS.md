@@ -16,7 +16,7 @@
 - **既存ファイルを黙って上書きしない**: `dots link` は既存ファイルを `.bak.YYYYMMDDHHMMSS` に退避する設計を維持する。
 - **曖昧なコマンドを増やさない**: `install` のように責務が広い名前は禁止。`link` / `doctor` / `addbin` のように役割を分ける。
 - **global CLI tool は性質で扱いを分ける**: `jq` / `ripgrep` / `hunk` などの日常CLIは `latest` を許容する。Node や deploy 系 CLI（例: Copilot / Firebase など）、互換性が成果物や運用に影響するものは explicit version を検討する。
-- **例外を無理に mise 化しない**: ffmpeg や trash のようにビルドや OS 依存が重いものは Homebrew 管理を許容し、`Brewfile` に書く。GUI アプリとフォントも `Brewfile` (cask) に集約する。
+- **例外を無理に mise 化しない**: ffmpeg のようにビルドや OS 依存が重いものは Homebrew 管理を許容し、`Brewfile` に書く。GUI アプリとフォントも `Brewfile` (cask) に集約する。
 - **Homebrew の prefix を zsh 設定に書かない**: Intel (`/usr/local`) と Apple Silicon (`/opt/homebrew`) を同じ dotfiles で使うため、`$HOMEBREW_PREFIX/opt/...` のような path 依存を `zsh/` に持ち込まない。brew 由来のコマンドは PATH 経由で呼ぶ。
 - **macOS 側の設定は script ではなくメモ**: `macos/README.md` に「目的 / コマンド / 戻し方 / 適用日」で書き、コピペで流せる粒度に保つ。完全復元 script は作らない。
 - **root README は短い入口に保つ**: 詳細は各ディレクトリの `README.md` に逃がす。

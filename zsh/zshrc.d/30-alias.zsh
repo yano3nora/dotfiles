@@ -4,7 +4,6 @@
 alias ..="cd .."
 alias compose="docker compose"
 alias ls="ls -a -G"
-alias rm="trash"
 alias reload="exec $SHELL -l"
 alias chrome='open -a "Google Chrome"'
 alias brw="terminal-browser"
