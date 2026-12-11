@@ -30,14 +30,13 @@
 - **`macos/`**: macOS 側の設定メモとショートカットの plist。
 - **`windows/`**: Windows サブ機の設定。`dots` は使わず `windows/copy-configs.sh` (git bash) でコピーする。mac の設定を Windows 用に変えたい場合は `windows/` に別ファイルを置き、`git/gitconfig` などを直接変えない。mise だけは例外で `mise/win.toml` に置く。OS 設定は `macos/` と同じく「目的 / コマンド / 戻し方 / 適用日」で書く。
 - **`project/`**: 新規 project 用テンプレート。他 repo にコピーして書き換える前提。Agent 向けの雛形 (`AGENTS.md`, `SPEC.md`, `.github/` の template) は `harness-on` skill の `templates/` が正本で、`dots project` はそこからコピーする。
-- **`docs/`**: この dotfiles repo 自身の作業記録。`TASK-YYMMDD-<filename>.md` 形式で移行・整理タスクを管理する。
 - **root `AGENTS.md` / `CLAUDE.md`**: この dotfiles repo 自身の Agentic Coding docs。
 
 ### 🛠️ Workflow & Development Rules
 - **Secrets**: 企業名・製品名・機密情報などがあった場合、コード上に残らないように汎用・一般名称に差し替えること。
 - **Commit**: `git commit` は基本的には人間判断で行うため、指示されたとき以外はコミットせず人間に判断を委ねること。
-- **Push / Publish**: `github push` や `npm publish` など、外部へ公開・配布する操作は Agent が実行しない。人間が判断して実行する。
-- **Testing**: 変更内容に応じて以下を実行する。
+- **Push / Publish**: main への push や `npm publish` など、外部へ公開・配布する操作は Agent が実行しない。人間が判断して実行する。PR を作るための branch の push と PR 作成は、指示されたら行ってよい。
+- **Testing**: 変更内容に応じて以下を実行する。実行しなかった検証は、理由を付けて未検証と報告する。
     - `zsh -n bin/dots`
     - `zsh -n zsh/zshrc`
     - `for f in zsh/zshrc.d/*.zsh; do zsh -n "$f" || break; done`
@@ -46,7 +45,12 @@
     - root `README.md` は短い入口にする。
     - 詳細は `bin/README.md`, `zsh/README.md`, `mise/README.md` などに書く。
     - 新規 project 用テンプレートを変えたら `project/README.md` も確認する。
-    - 空いた時間に少しずつ進める移行・整理タスクは `docs/TASK-YYMMDD-<filename>.md` に書き、`asis/tobe/todo/testcases/notes` の構成で管理する（雛形: `docs/TASK-YYMMDD-template.md`）。完了した項目はチェックを付けて残し、削除しない。
+    - 正本は、設定ファイル、`bin/dots`、最小のコメントとする。
+    - 移行・整理タスクの計画と設計の決定は GitHub issue に書く (`.github/ISSUE_TEMPLATE/task.md`)。決定を含む issue には `ADR` label を付ける。
+    - 作業の結果は PR 本文に書く (`.github/pull_request_template.md`)。PR を作らない作業の結果は issue のコメントに書く。
+    - `docs/` に TASK・ADR・BACKLOG の文書を作らない。
+    - 公開 repo なので、issue と PR に社名・製品名・機密情報を書かない。
+    - `SPEC.md` は置かない。理由: 設定の集まりで、アプリケーションのドメインが無い。用語は下の Domains に書く。
 - **Safety**:
     - 実 HOME に影響する `dots link`, `mise install`, `brew uninstall` は影響範囲を確認してから行う。
     - 一時 HOME で検証できる場合は先に `HOME=/private/tmp/... ./bin/dots link` で確認する。
