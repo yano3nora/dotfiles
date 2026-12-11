@@ -23,7 +23,7 @@ Deno CLI project では `--deno` を追加する (`--typescript` とは排他)�
 
 Agent 向けの雛形は、この directory には置かない。
 `dots project` は、`harness-on` skill の `templates/` から次のファイルをコピーする。
-正本は `ai/skills/yano3nora/skills/harness-on/templates/`。
+正本は `~/git/yano3nora/skills/skills/harness-on/templates/`。
 
 - `AGENTS.md` - agent 向け開発ガイド雛形
 - `CLAUDE.md` - `@AGENTS.md` を読むだけの 1 行

@@ -83,6 +83,10 @@ vscode_settings_for_windows() {
 
 info "dotfiles root: $DOTFILES_ROOT"
 
+# 何かコピーする前に確かめる。理由: 無いと、設定を途中までコピーして止まる。
+SKILLS_REPO="$HOME/git/yano3nora/skills"
+[[ -x "$SKILLS_REPO/install.sh" ]] || die "skills clone not found (run: git clone https://github.com/yano3nora/skills.git $SKILLS_REPO)"
+
 copy_path windows/gitconfig "$HOME/.gitconfig"
 copy_path git/gitignore_global "$HOME/.gitignore_global"
 copy_path mise/win.toml "$HOME/.config/mise/config.toml"
@@ -101,10 +105,9 @@ place_path "$generated_dir/bashrc" "$HOME/.bashrc"
 
 copy_path ai/AGENTS.md "$HOME/.claude/CLAUDE.md"
 copy_path ai/AGENTS.md "$HOME/.codex/AGENTS.md"
-# チーム配布用の skills は submodule の install.sh に任せる。配布先と同じ経路で入れる。
+# チーム配布用の skills は clone の install.sh に任せる。配布先と同じ経路で入れる。
 # chrome-connect も入る。CLI は SKILL.md の mise exec 経由で起動するので bin/chrome-devtools は要らない。
-[[ -x "$DOTFILES_ROOT/ai/skills/yano3nora/install.sh" ]] || die "skills submodule not found (run: git submodule update --init ai/skills/yano3nora)"
-"$DOTFILES_ROOT/ai/skills/yano3nora/install.sh"
+"$SKILLS_REPO/install.sh"
 
 # git bash で動く bash 製のコマンドだけ。zsh 製のものは Windows に zsh が無いので載せない。
 for cmd in pdf2png; do

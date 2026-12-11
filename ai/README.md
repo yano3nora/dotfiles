@@ -8,20 +8,23 @@ Managed files:
 
 - `AGENTS.md` -> `~/.claude/CLAUDE.md` (Claude Code) / `~/.codex/AGENTS.md` (Codex)
 - `hunk` 同梱の `hunk-review` skill -> `~/.claude/skills/hunk-review` / `~/.codex/skills/hunk-review`。`hunk skill path` を mise の `latest` 経由で張る
-- `skills/<owner>/skills/*/` -> `~/.claude/skills/*` / `~/.codex/skills/*`。skills repo の git submodule。自分のは [yano3nora/skills](https://github.com/yano3nora/skills)
-    - `skills/<owner>/skills/*/scripts/*` -> `~/.local/bin/*`
+- `~/git/yano3nora/skills/skills/*/` -> `~/.claude/skills/*` / `~/.codex/skills/*`。別 repo [yano3nora/skills](https://github.com/yano3nora/skills) の clone
+    - `~/git/yano3nora/skills/skills/*/scripts/*` -> `~/.local/bin/*`
 
-## skills (submodule)
+## skills (clone)
 
-`ai/skills/<owner>/` に skills repo を submodule として並べる。owner は GitHub の owner 名。
+skills は別 repo の [yano3nora/skills](https://github.com/yano3nora/skills) に置く。
+`~/git/yano3nora/skills` に clone し、`dots link` がその clone から symlink を張る。
+張る元の一覧は `bin/dots` の `SKILLS_REPOS`。
 
+- submodule にしない。理由: 版を固定すると、skill を直すたびに dotfiles の commit が要る
+- clone が無いと、`dots link` と `dots project` が clone のコマンドを案内する
 - 取り込める repo は `skills/<name>/SKILL.md` の layout に限る。違う layout の repo は fork して合わせる
-- 同名の skill と同名の script は owner 名の辞書順で先勝ち。後のものは `dots link` が警告して skip する
-- submodule を足すことは、その repo の SKILL.md と scripts を信頼する行為。更新時は diff を見てから commit する
+- 同名の skill と同名の script は `SKILLS_REPOS` の順で先勝ち。後のものは `dots link` が警告して skip する
+- 他人の repo を `SKILLS_REPOS` に足すことは、その repo の SKILL.md と scripts を信頼する行為。`git pull` の前に diff を見る
 - 汎用で公開できる skill は `yano3nora/skills` に置く。社内文脈を含む skill は社内 repo に置き、`yano3nora/skills` を参照する
-- 配布先は `git clone` → `./install.sh` → skill ごとの README。自分の環境は `dots link` の symlink で submodule に追従する
-- 更新: `git submodule update --remote ai/skills/<owner> && dots link`。submodule の commit を進めたら dotfiles 側も commit する
-- 自分の repo を編集するときは `git -C ai/skills/yano3nora switch main` してから commit する。理由: submodule は通常 detached HEAD で checkout される
+- 配布先は `git clone` → `./install.sh` → skill ごとの README。自分の環境は `dots link` の symlink で clone に追従する
+- 更新: clone で `git pull`。skill を足したときと消したときは `dots link` も実行する。消えた skill の link は `dots link` が片づける
 - chrome-connect も `skills` に置く。CLI の起動は `mise exec node@24 npm:chrome-devtools-mcp@latest` で揃え、`bin/chrome-devtools` と同じ Node 固定にする
 
 project 固有の `AGENTS.md` / `CLAUDE.md` は `project/` テンプレートの管轄で、ここでは扱わない。

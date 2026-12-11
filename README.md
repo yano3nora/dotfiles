@@ -35,8 +35,10 @@ macOS 用の個人 dotfiles。
 # Development
 ## Getting Started
 ```sh
-# zsh plugin (p10k など) と ai/skills/yano3nora は git submodule なので --recurse-submodules 必須
+# zsh plugin (p10k など) は git submodule なので --recurse-submodules 必須
 git clone --recurse-submodules git@github.com:yano3nora/dotfiles.git ~/git/yano3nora/dotfiles
+# Agent 用の skills は別 repo。dots link がこの clone から symlink を張る
+git clone git@github.com:yano3nora/skills.git ~/git/yano3nora/skills
 cd ~/git/yano3nora/dotfiles
 
 # GUI apps / fonts / brew-managed CLIs
@@ -71,7 +73,7 @@ reload
 - VSCode / Ghostty / Rex / LazyGit / leaf / gistan / gh 設定
 - `~/.codex/AGENTS.md` -> `ai/AGENTS.md`
 - `~/.claude/CLAUDE.md` -> `ai/AGENTS.md`
-- `~/.claude/skills/*`, `~/.codex/skills/*` -> `ai/skills/yano3nora/skills/*` (submodule)
+- `~/.claude/skills/*`, `~/.codex/skills/*` -> `~/git/yano3nora/skills/skills/*` (別 repo の clone)
 
 ## Commands
 ```sh
@@ -110,22 +112,20 @@ dots project --typescript --react
 2. `bin/dots` の `link_all` に symlink を追加する
 3. `dots link` を実行する
 
-### submodule (ai/skills/yano3nora) を変更する
-順番は「submodule を commit → dotfiles を commit → push」。
-`git push` は submodule を先に push する。理由: `git/gitconfig` の `push.recurseSubmodules = on-demand` で、dotfiles が参照する submodule の commit を先に送る。
+### skills を変更する
+skills は別 repo の clone (`~/git/yano3nora/skills`) にある。dotfiles の commit は要らない。
+
+1. clone で branch を切って直す。symlink なので、直した時点で手元の Agent に反映される
+2. PR を作って merge する
+3. 他の端末では clone で `git pull` する。skill を足したときと消したときは `dots link` も実行する
+
+submodule の頃から使っている端末は、最初に 1 回だけ次を実行する。`dots link` が古い link を消して張り直す。
 
 ```sh
-# 事前確認: main であること。空なら detached HEAD なので git -C ai/skills/yano3nora switch main
-git -C ai/skills/yano3nora branch --show-current
-
-# submodule commit → dotfiles commit → 両方 push
-git -C ai/skills/yano3nora add -A && git -C ai/skills/yano3nora commit -m "fix: ..."
-git add ai/skills/yano3nora && git commit -m "fix: skills submodule を更新 (...)"
-git push
+git clone git@github.com:yano3nora/skills.git ~/git/yano3nora/skills
+cd ~/git/yano3nora/dotfiles && git pull && dots link
+rm -rf ai/skills   # git pull は submodule の作業ツリーを消さない
 ```
-
-他の端末で取り込むときは `git pull && git submodule update --init`。
-submodule 側だけ最新にしたいときは `git submodule update --remote ai/skills/yano3nora` の後に dotfiles 側を commit / push する。
 
 # MacBook Tuning
 symlink やコマンドで管理できない macOS 側の設定 (defaults / ショートカット / Spotlight 停止 / 症状が出たら入れる対処) は [`macos/README.md`](macos/README.md) にまとめる。
