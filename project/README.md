@@ -27,7 +27,7 @@ Agent 向けの雛形は、この directory には置かない。
 
 - `AGENTS.md` - agent 向け開発ガイド雛形
 - `CLAUDE.md` - `@AGENTS.md` を読むだけの 1 行
-- `SPEC.md` - コードから読めない用語、モデル、不変条件の雛形
+- `SPEC.md` - アプリケーションのドメインを書く雛形
 - `.github/pull_request_template.md` - PR 本文の雛形
 - `.github/ISSUE_TEMPLATE/task.md` - 作業の計画と決定を書く issue の雛形
 
