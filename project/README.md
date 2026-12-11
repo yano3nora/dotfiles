@@ -17,12 +17,19 @@ Deno CLI project では `--deno` を追加する (`--typescript` とは排他)�
 - `.gitignore` - OS / editor / runtime / build output の基本除外
 - `.gitattributes` - 改行・diff・binary 判定の基本設定
 - `_README.md` - project README の雛形
-- `AGENTS.md` - agent 向け開発ガイド雛形
-- `CLAUDE.md` - Claude Code 向け補足雛形
-- `docs/` - ADR / SPEC / TASK の雛形と BACKLOG (未解決タスクの一元管理)
 - `typescript/` - TypeScript project 向けの VS Code / oxc / Vitest / npm 雛形
 - `typescript-react/` - React project 向けの oxlint 雛形
 - `deno/` - Deno CLI project 向けの deno.json / VS Code / goreleaser release 雛形
+
+Agent 向けの雛形は、この directory には置かない。
+`dots project` は、`harness-on` skill の `templates/` から次のファイルをコピーする。
+正本は `ai/skills/yano3nora/skills/harness-on/templates/`。
+
+- `AGENTS.md` - agent 向け開発ガイド雛形
+- `CLAUDE.md` - `@AGENTS.md` を読むだけの 1 行
+- `SPEC.md` - コードから読めない用語、モデル、不変条件の雛形
+- `.github/pull_request_template.md` - PR 本文の雛形
+- `.github/ISSUE_TEMPLATE/task.md` - 作業の計画と決定を書く issue の雛形
 
 ## Usage
 

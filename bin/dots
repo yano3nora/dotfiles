@@ -192,8 +192,8 @@ link_all() {
   link_path "$DOTFILES_ROOT/leaf/themes/ocean-clear.toml" "$HOME/.config/leaf/themes/ocean-clear.toml"
   link_path "$DOTFILES_ROOT/gistan/config.toml" "$HOME/.config/gistan/config.toml"
   link_path "$DOTFILES_ROOT/gh/config.yml" "$HOME/.config/gh/config.yml"
-  link_path "$DOTFILES_ROOT/ai/CLAUDE.md" "$HOME/.codex/AGENTS.md"
-  link_path "$DOTFILES_ROOT/ai/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+  link_path "$DOTFILES_ROOT/ai/AGENTS.md" "$HOME/.codex/AGENTS.md"
+  link_path "$DOTFILES_ROOT/ai/AGENTS.md" "$HOME/.claude/CLAUDE.md"
   link_agent_skills
   link_chrome_devtools_skills
   link_hunk_skills
@@ -347,25 +347,6 @@ copy_template_file() {
 
   cp "$src" "$dest"
   info "created: $dest"
-}
-
-copy_template_dir_files() {
-  local src_dir="$1"
-  local dest_dir="$2"
-  local src name
-
-  if [[ ! -d "$src_dir" ]]; then
-    warn "template dir not found: $src_dir"
-    return 1
-  fi
-
-  mkdir -p "$dest_dir"
-
-  for src in "$src_dir"/*(.N); do
-    [[ -f "$src" ]] || continue
-    name="${src:t}"
-    copy_template_file "$src" "$dest_dir/$name"
-  done
 }
 
 copy_readme_template() {
@@ -551,6 +532,14 @@ project() {
 
   local target_dir="${target:A}"
 
+  # Agent 向けの雛形は harness-on skill が正本。理由: dotfiles を持たないチームにも同じ雛形を配る。
+  # 何か書く前に確かめる。理由: submodule が未初期化だと、途中まで書いて止まる。
+  local harness="$SKILLS_ROOT/yano3nora/skills/harness-on/templates"
+  if [[ ! -f "$harness/AGENTS.md" ]]; then
+    warn "harness-on templates not found: $harness (run: git submodule update --init ai/skills/yano3nora)"
+    return 1
+  fi
+
   mkdir -p "$target_dir"
   info "project root: $target_dir"
 
@@ -565,9 +554,11 @@ project() {
   copy_template_file "$DOTFILES_ROOT/project/.gitignore" "$target_dir/.gitignore"
   copy_template_file "$DOTFILES_ROOT/project/.gitattributes" "$target_dir/.gitattributes"
   copy_readme_template "$target_dir"
-  copy_template_file "$DOTFILES_ROOT/project/AGENTS.md" "$target_dir/AGENTS.md"
-  copy_template_file "$DOTFILES_ROOT/project/CLAUDE.md" "$target_dir/CLAUDE.md"
-  copy_template_dir_files "$DOTFILES_ROOT/project/docs" "$target_dir/docs"
+  copy_template_file "$harness/AGENTS.md" "$target_dir/AGENTS.md"
+  copy_template_file "$harness/CLAUDE.md" "$target_dir/CLAUDE.md"
+  copy_template_file "$harness/SPEC.md" "$target_dir/SPEC.md"
+  copy_template_file "$harness/.github/pull_request_template.md" "$target_dir/.github/pull_request_template.md"
+  copy_template_file "$harness/.github/ISSUE_TEMPLATE/task.md" "$target_dir/.github/ISSUE_TEMPLATE/task.md"
 
   if [[ "$typescript" == "1" ]]; then
     copy_typescript_templates "$target_dir" "$react"
@@ -577,7 +568,7 @@ project() {
     copy_deno_templates "$target_dir"
   fi
 
-  info "next: edit TODOs in AGENTS.md, README.md, and docs/"
+  info "next: edit TODOs in AGENTS.md, SPEC.md, and README.md"
 }
 
 # mcp - remote MCP server と claude.ai connector の一括スイッチ。

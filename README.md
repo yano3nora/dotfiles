@@ -69,8 +69,8 @@ reload
 - `~/.config/coda/generated/vscode-bindings.json` -> `coda/generated/vscode-bindings.json`
 - `~/.local/bin/*` -> `bin/*`
 - VSCode / Ghostty / Rex / LazyGit / leaf / gistan / gh 設定
-- `~/.codex/AGENTS.md` -> `ai/CLAUDE.md`
-- `~/.claude/CLAUDE.md` -> `ai/CLAUDE.md`
+- `~/.codex/AGENTS.md` -> `ai/AGENTS.md`
+- `~/.claude/CLAUDE.md` -> `ai/AGENTS.md`
 - `~/.claude/skills/*`, `~/.codex/skills/*` -> `ai/skills/yano3nora/skills/*` (submodule)
 
 ## Commands
@@ -103,7 +103,7 @@ dots project --typescript --react
 ```
 
 既存ファイルは上書きせず skip する。
-コピー後は `AGENTS.md`, `README.md`, `docs/` の TODO を project 固有の内容に書き換える。
+コピー後は `AGENTS.md`, `SPEC.md`, `README.md` の TODO を project 固有の内容に書き換える。
 
 ### 管理対象ファイルを増やす
 1. repo に設定ファイルを置く
