@@ -227,7 +227,7 @@ killall SystemUIServer
 
 ### 新テキストカーソル機能 (CursorUIViewService) の無効化
 
-- 症状: macOS 26 でカーソル横の Caps Lock / 入力モード表示を担う `CursorUIViewService` が不可視 window を破棄せず溜め続け、数日で WindowServer が CPU 100% になる (経緯は [`docs/TASK-260908-cursoruiviewservice-leak.md`](../docs/TASK-260908-cursoruiviewservice-leak.md))
+- 症状: macOS 26 でカーソル横の Caps Lock / 入力モード表示を担う `CursorUIViewService` が不可視 window を破棄せず溜め続け、数日で WindowServer が CPU 100% になる
 - 代償: Caps Lock / 入力モードの吹き出し表示が出なくなる
 - コマンド (要再起動):
     ```sh
