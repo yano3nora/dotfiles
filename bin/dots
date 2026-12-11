@@ -85,22 +85,51 @@ link_bin_files() {
   done
 }
 
-# チーム配布用の skills は ai/skills/<owner>/ の submodule から張る (ai/README.md 参照)。
-# 配布先と違い install.sh のコピーは使わない。理由: symlink なら submodule の更新にそのまま追従する。
+# チーム配布用の skills は HOME 配下の clone から張る (ai/README.md 参照)。
+# submodule にしない。理由: 版を固定すると、skill を直すたびに dotfiles の commit が要る。
+# 配布先と違い install.sh のコピーは使わない。理由: symlink なら clone の更新にそのまま追従する。
 # 取り込める repo は skills/<name>/SKILL.md の layout に限る。違う layout の repo は fork して合わせる。
-# 同名の skill と同名の script は owner 名の辞書順で先勝ちにし、後のものは警告して skip する。
+# 同名の skill と同名の script は SKILLS_REPOS の順で先勝ちにし、後のものは警告して skip する。
 # 理由: link_path は既存を .bak に退避するので、取り合うと dots link のたびに入れ替わる。
 # skills/*/scripts/ の executable は bin/* と同じく ~/.local/bin に張る。.cmd は PowerShell 用なので mac では張らない。
-SKILLS_ROOT="$DOTFILES_ROOT/ai/skills"
+SKILLS_REPOS=("$HOME/git/yano3nora/skills")
+
+# 張り直す前に、古い link を消す。対象は skills の clone の skills/ 配下を指す切れた link と、旧 submodule を指す link。
+# 理由: link_path は既存を .bak に退避する。skills の directory に .bak が残ると Agent が別 skill として読む。
+# 旧 submodule (ai/skills/<owner>/skills/) を指す link は、切れていなくても消す。
+# 理由: git pull は submodule の作業ツリーを消さないので、他の端末では link が生きたまま残る。
+remove_stale_skill_links() {
+  local dest target repo
+  for dest in "$HOME/.claude/skills"/*(@N) "$HOME/.codex/skills"/*(@N) "$HOME/.local/bin"/*(@N); do
+    target="$(readlink "$dest")"
+    if [[ "$target" == "$DOTFILES_ROOT"/ai/skills/*/skills/* ]]; then
+      info "remove legacy link: $dest"
+      command rm "$dest"
+      continue
+    fi
+    [[ -e "$dest" ]] && continue
+    for repo in "${SKILLS_REPOS[@]}"; do
+      if [[ "$target" == "$repo/skills/"* ]]; then
+        info "remove stale link: $dest"
+        command rm "$dest"
+        break
+      fi
+    done
+  done
+}
 
 link_agent_skills() {
   local repo skill script name
   local -A linked linked_scripts
-  for repo in "$SKILLS_ROOT"/*(N/); do
+  # clone が 1 つでも無ければ、古い link を消さない。理由: 消すと、張り直すまで skill が使えなくなる。
+  for repo in "${SKILLS_REPOS[@]}"; do
     if [[ ! -d "$repo/skills" ]]; then
-      warn "skills submodule not initialized: $repo (run: git submodule update --init ${repo#$DOTFILES_ROOT/})"
-      continue
+      warn "skills clone not found: $repo (run: git clone https://github.com/${repo:h:t}/${repo:t}.git $repo)"
+      return 0
     fi
+  done
+  remove_stale_skill_links
+  for repo in "${SKILLS_REPOS[@]}"; do
     for skill in "$repo"/skills/*(N/); do
       [[ -f "$skill/SKILL.md" ]] || continue
       name="${skill:t}"
@@ -533,12 +562,15 @@ project() {
   local target_dir="${target:A}"
 
   # Agent 向けの雛形は harness-on skill が正本。理由: dotfiles を持たないチームにも同じ雛形を配る。
-  # 何か書く前に確かめる。理由: submodule が未初期化だと、途中まで書いて止まる。
-  local harness="$SKILLS_ROOT/yano3nora/skills/harness-on/templates"
-  if [[ ! -f "$harness/AGENTS.md" ]]; then
-    warn "harness-on templates not found: $harness (run: git submodule update --init ai/skills/yano3nora)"
-    return 1
-  fi
+  # 何か書く前に確かめる。理由: clone が無いと、途中まで書いて止まる。
+  local harness="${SKILLS_REPOS[1]}/skills/harness-on/templates"
+  local template
+  for template in AGENTS.md CLAUDE.md SPEC.md .github/pull_request_template.md .github/ISSUE_TEMPLATE/task.md; do
+    if [[ ! -f "$harness/$template" ]]; then
+      warn "harness-on template not found: $harness/$template (clone or pull https://github.com/yano3nora/skills.git at ${SKILLS_REPOS[1]})"
+      return 1
+    fi
+  done
 
   mkdir -p "$target_dir"
   info "project root: $target_dir"
