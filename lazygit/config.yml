@@ -8,6 +8,12 @@ os:
 gui:
   mouseEvents: true
   portraitModeAutoMaxWidth: 120
+  showCommandLog: false
+  sidePanels:
+    - [status]
+    - [files, worktrees, submodules]
+    - [branches, remotes, tags]
+    - [commits, reflog]
   # LANG=ja_JP の端末でも英語にする。理由: 設定名を公式 docs と揃えるため。
   language: 'en'
 git:
