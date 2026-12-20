@@ -37,4 +37,8 @@ end
 
 -- cmd+a を terminal 内の app (coda など) へ届かせる。
 -- 代償: Rex の terminal 全選択を失う。
-rex.bind("cmd+a", "pane.send_key", { key = "cmd+a" })
+-- 関数が false を返すと、Rex は key を focus のある terminal へ送る。
+-- pane.send_key で同じ key を送る書き方は効かない。
+rex.bind("cmd+a", function()
+  return false
+end)
