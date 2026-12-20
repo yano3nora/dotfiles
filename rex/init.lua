@@ -34,3 +34,7 @@ for _, key in ipairs({
 }) do
   rex.unbind(key)
 end
+
+-- cmd+a を terminal 内の app (coda など) へ届かせる。
+-- 代償: Rex の terminal 全選択を失う。
+rex.bind("cmd+a", "pane.send_key", { key = "cmd+a" })
