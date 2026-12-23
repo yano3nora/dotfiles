@@ -3,15 +3,14 @@
 
 ## Overview
 - この repo は macOS 用の個人 dotfiles を管理する。
-- 主な管理対象は `zsh/`, `bin/`, `git/`, `gh/`, `mise/`, `Brewfile`, `macos/`, `vscode/`, `ghostty/`, `rex/`, `lazygit/`, `project/`。
-- `bin/dots` が symlink 管理の入口。
+- `bin/dots` が symlink 管理の入口。管理対象は `link_all` を見る。
 - global CLI tool は `mise/mac.toml` で入口を揃える。ただし `jq` などの日常CLIは `latest` 許容、Node や deploy 系など project 影響が大きいものだけ version 管理を重視する。
 - 新規 project 用テンプレートは `project/` に置く。他 repo の具体文脈を root docs に混ぜない。
 
 ### 🎯 Role & Objective
 あなたはエキスパートソフトウェアエンジニアとして、既存環境を壊さず、設定管理・CLI 管理・新規 project 用テンプレートを整理すること。
 
-### 🚨 CRITICAL: Architecture
+### Architecture
 - **`dots link` が唯一の適用入口**: 新しい管理対象ファイルを増やす場合は、repo に設定ファイルを置き、`bin/dots` の `link_all` に symlink を追加する。
 - **既存ファイルを黙って上書きしない**: `dots link` は既存ファイルを `.bak.YYYYMMDDHHMMSS` に退避する設計を維持する。
 - **曖昧なコマンドを増やさない**: `install` のように責務が広い名前は禁止。`link` / `doctor` / `addbin` のように役割を分ける。
