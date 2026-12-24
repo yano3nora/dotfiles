@@ -191,13 +191,23 @@
     "when": "terminalFocus",
   },
   {
+    "key": "cmd+[",
+    "command": "workbench.action.terminal.focusPrevious",
+    "when": "terminalFocus",
+  },
+  {
+    "key": "cmd+]",
+    "command": "workbench.action.terminal.focusNext",
+    "when": "terminalFocus",
+  },
+  {
     "key": "ctrl+[",
-    "command": "workbench.action.terminal.focusNextPane",
+    "command": "workbench.action.terminal.focusPreviousPane",
     "when": "terminalFocus",
   },
   {
     "key": "ctrl+]",
-    "command": "workbench.action.terminal.focusPreviousPane",
+    "command": "workbench.action.terminal.focusNextPane",
     "when": "terminalFocus",
   },
   // エディタフォーカス + エディタグループの first / last 移動
