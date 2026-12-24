@@ -1,0 +1,19 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+
+# finder - 今の操作スペースに Finder の新規ウィンドウを開く。
+# `open <dir>` は使わない。
+# 理由: 同じフォルダのウィンドウが別の操作スペースにあると、そのウィンドウを使い回す。
+dir="${1:-$PWD}"
+
+[[ -d "$dir" ]] || { echo "❌ Not a directory: $dir" >&2; exit 1; }
+
+osascript - "${dir:A}" >/dev/null <<'APPLESCRIPT'
+on run argv
+  set targetDir to POSIX file (item 1 of argv) as alias
+  tell application "Finder"
+    make new Finder window to targetDir
+    activate
+  end tell
+end run
+APPLESCRIPT
