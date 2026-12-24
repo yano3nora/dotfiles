@@ -33,8 +33,13 @@ macos-titlebar-proxy-icon = hidden
 
 # クイックターミナルは Rex を使う。rex/README.md を参照。
 
+# タブ
+keybind = cmd+t=new_tab
+keybind = cmd+[=previous_tab
+keybind = cmd+]=next_tab
+
 # ペイン分割
-keybind = cmd+t=new_split:down
+keybind = ctrl+shift+t=new_split:down
 keybind = cmd+shift+t=new_split:right
 
 # ペイン移動

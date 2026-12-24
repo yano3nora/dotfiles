@@ -1,17 +1,27 @@
--- キー設定は Ghostty (ghostty/config.ghostty) と揃える。
+-- キー設定は Ghostty (ghostty/config.ghostty) と VSCode (vscode/keybindings.json) に揃える。
+-- cmd はタブ、ctrl はペイン、ctrl+shift+[ ] はサイズに使う。
+
+-- Tab
+rex.bind("cmd+t", "client.tab.new")
+rex.bind("cmd+[", "client.tab.previous")
+rex.bind("cmd+]", "client.tab.next")
 
 -- Pane split
-rex.bind("cmd+t", "pane.split", { direction = "down" })
+rex.bind("ctrl+shift+t", "pane.split", { direction = "down" })
 rex.bind("shift+cmd+t", "pane.split", { direction = "right" })
 
 -- Pane focus
 rex.bind("ctrl+[", "pane.focus_previous")
 rex.bind("ctrl+]", "pane.focus_next")
 
--- Tab
-rex.bind("ctrl+t", "client.tab.new")
-rex.bind("ctrl+shift+[", "client.tab.next")
-rex.bind("ctrl+shift+]", "client.tab.previous")
+-- Pane resize
+rex.bind("ctrl+shift+[", "pane.resize", { direction = "left" })
+rex.bind("ctrl+shift+]", "pane.resize", { direction = "right" })
+rex.bind("ctrl+cmd+[", "pane.resize", { direction = "up" })
+rex.bind("ctrl+cmd+]", "pane.resize", { direction = "down" })
+
+-- Session
+rex.bind("cmd+r", "session.rename")
 
 -- 使わない既定の shortcut を外す。
 -- GUI の Settings > Shortcuts では設定しない。
@@ -19,13 +29,13 @@ rex.bind("ctrl+shift+]", "client.tab.previous")
 for _, key in ipairs({
   "alt+cmd+w", "shift+cmd+w", "ctrl+cmd+f",
   "shift+cmd+,", "shift+cmd+u", "alt+shift+cmd+u", "shift+cmd+.",
-  "alt+cmd+n", "cmd+r",
+  "alt+cmd+n", "cmd+p",
   "shift+cmd+]", "shift+cmd+[", "ctrl+tab", "ctrl+shift+tab",
   "ctrl+shift+up", "ctrl+shift+down", "alt+cmd+u",
   "shift+cmd+left", "shift+cmd+right", "shift+cmd+up", "shift+cmd+down",
   "cmd+d", "shift+cmd+d", "cmd+enter",
   "alt+cmd+left", "alt+cmd+right", "alt+cmd+up", "alt+cmd+down",
-  "cmd+]", "cmd+[", "alt+cmd+[", "alt+cmd+]",
+  "alt+cmd+[", "alt+cmd+]",
   "alt+shift+cmd+left", "alt+shift+cmd+right", "alt+shift+cmd+up", "alt+shift+cmd+down",
   "alt+cmd+enter", "alt+cmd+m", "alt+shift+cmd+enter", "shift+cmd+enter",
   "shift+cmd+g", "ctrl+cmd+i", "shift+cmd+c",
