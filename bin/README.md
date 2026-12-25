@@ -39,6 +39,7 @@ dots link
 - `dots` - dotfiles management command
     - `dots project [dir]` - copy new-project templates without overwriting existing files
     - `dots mcp [on|off]` - switch MCP servers / claude.ai connectors for claude + codex at once
+- `claude-tab` / `codex-tab` - ask Claude / Codex in another tab of the current Rex session and wait for the reply (`codex-tab` is a symlink to `claude-tab`)
 - `finder [dir]` - open a new Finder window on the current Space (macOS only, default: current directory)
 - `isodate` - epoch milliseconds to ISO datetime
 - `safezip` - create NFC / UTF-8 zip archives

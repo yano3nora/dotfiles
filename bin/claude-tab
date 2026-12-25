@@ -1,0 +1,142 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+
+# claude-tab / codex-tab - 同じ Rex session の別タブで Agent に依頼し、返事を待って出力する。
+# codex-tab はこの file への symlink。呼ばれた名前で Agent を選ぶ。
+# 完了は、Agent の hook が書く event.json で知る。画面は読まない。理由: 表示が変わると判定が壊れる。
+# event.json があるときは Agent が待機中、無いときは作業中とみなす。
+# 制約: Codex は人間がタブで入力したことを知らせない。その作業中は、前回の返事のまま待機中とみなす。
+
+name="${0:t}"
+script="${0:A}"
+agent="${name%-tab}"
+
+usage() {
+  cat >&2 <<EOF
+Usage:
+  $name start <dir> <file>  open a tab in <dir>, send the request in <file>, wait for the reply
+  $name send <tab> <file>   send a follow-up to <tab>, wait for the reply
+  $name wait <tab>          wait again
+
+<file> can be - for stdin. start prints "tab: <tab>" to stderr.
+AGENT_TAB_TIMEOUT sets the wait limit in seconds (default 240).
+
+Exit status: 0 reply, 1 error, 3 needs the human in the tab, 4 timeout, 5 tab closed
+EOF
+  exit 1
+}
+
+die() { echo "❌ $1" >&2; exit "${2:-1}"; }
+
+# permission の確認と質問でも合図を出す。理由: 人間がタブで答えるまで進まない。
+claude_settings() {
+  jq -n --arg dir "$1" '
+    ($dir | @sh) as $d
+    | {type: "command", command: "cat > \($d)/event.tmp && mv \($d)/event.tmp \($d)/event.json"} as $signal
+    | {hooks: {
+        UserPromptSubmit: [{hooks: [{type: "command", command: "rm -f \($d)/event.json"}]}],
+        Stop: [{hooks: [$signal]}],
+        Notification: [{matcher: "permission_prompt|elicitation_dialog", hooks: [$signal]}]
+      }}'
+}
+
+# Codex の notify から呼ばれる。JSON は最後の引数で届く。
+# 最初の依頼と同じ文で始まる thread だけを扱う。理由: タイトルの自動生成も別の thread で通知を出す。
+codex_notify() {
+  local tab="$1" event="$2" thread
+  thread="$(jq -r '."thread-id"' <<<"$event")"
+  if [[ ! -f "$tab/thread" ]]; then
+    jq -e --rawfile request "$tab/request" \
+      '(."input-messages"[0] // "" | gsub("^\\s+|\\s+$"; "")) == ($request | gsub("^\\s+|\\s+$"; ""))' \
+      <<<"$event" >/dev/null || return 0
+    printf '%s' "$thread" > "$tab/thread"
+  fi
+  [[ "$thread" == "$(<"$tab/thread")" ]] || return 0
+  printf '%s' "$event" > "$tab/event.tmp"
+  mv "$tab/event.tmp" "$tab/event.json"
+}
+
+needs_human() {
+  [[ "$(jq -r '.hook_event_name // ""' "$1/event.json")" == "Notification" ]]
+}
+
+wait_reply() {
+  local tab="$1" block deadline
+  block="$(<"$tab/block")"
+  deadline=$((SECONDS + ${AGENT_TAB_TIMEOUT:-240}))
+  while [[ ! -f "$tab/event.json" ]]; do
+    rex block inspect "$block" >/dev/null 2>&1 || die "tab is closed: $tab" 5
+    ((SECONDS < deadline)) || die "still working. run: $name wait $tab" 4
+    sleep 1
+  done
+  if needs_human "$tab"; then
+    jq -r '.message // ""' "$tab/event.json" >&2
+    # 消して作業中に戻す。理由: 人間が答えた後の wait が、次の返事を待てる。
+    command rm "$tab/event.json"
+    die "needs the human in the tab. then run: $name wait $tab" 3
+  fi
+  jq -r '.last_assistant_message // ."last-assistant-message" // ""' "$tab/event.json"
+}
+
+start() {
+  local dir="${1:A}" text tab result
+  local -a cmd
+  [[ -d "$dir" ]] || die "not a directory: $1"
+  [[ -n "${REX_BLOCK:-}" ]] || die "not in a Rex terminal"
+  text="$(cat -- "$2")"
+  [[ -n "$text" ]] || die "empty request"
+  tab="$(mktemp -d "${${TMPDIR:-/tmp}%/}/agent-tab.XXXXXX")"
+  case "$agent" in
+    claude)
+      claude_settings "$tab" > "$tab/settings.json"
+      cmd=(claude --settings "$tab/settings.json" -- "$text")
+      ;;
+    codex)
+      # hook ではなく notify を使う。理由: 起動ごとに変わる hook は、毎回人間の信頼確認が要る。
+      printf '%s' "$text" > "$tab/request"
+      cmd=(codex -s read-only -a never
+        -c "notify=$(jq -nc --arg script "$script" --arg tab "$tab" '[$script, "__notify", $tab]')"
+        -- "$text")
+      ;;
+    *) die "unknown agent: $agent" ;;
+  esac
+  result="$(rex run --json --focus=false --label "$agent" -c "$dir" -- "${cmd[@]}")"
+  jq -r '.block_ids[0]' <<<"$result" > "$tab/block"
+  echo "tab: $tab" >&2
+  wait_reply "$tab"
+}
+
+submit() {
+  # bracketed paste で送る。理由: 改行ごとに送信されるのを防ぐ。
+  printf '\033[200~%s\033[201~' "$2" | rex send -b "$1" || return 1
+  # 貼り付けの処理を待つ。理由: 直後の enter は改行として扱われることがある。
+  sleep 1
+  rex send-key -b "$1" enter
+}
+
+send() {
+  local tab="$1" block text
+  [[ -f "$tab/block" ]] || die "unknown tab: $tab"
+  block="$(<"$tab/block")"
+  text="$(cat -- "$2")"
+  [[ -n "$text" ]] || die "empty request"
+  rex block inspect "$block" >/dev/null 2>&1 || die "tab is closed: $tab" 5
+  [[ -f "$tab/event.json" ]] || die "still working. run: $name wait $tab" 4
+  # 確認画面に依頼文を入力しない。理由: 人間の代わりに答えてしまう。
+  needs_human "$tab" && die "needs the human in the tab. then run: $name wait $tab" 3
+  mv "$tab/event.json" "$tab/event.last"
+  if ! submit "$block" "$text"; then
+    # 待機中に戻す。理由: 戻さないと、作業中と判定され再送できない。
+    mv "$tab/event.last" "$tab/event.json"
+    die "failed to send"
+  fi
+  wait_reply "$tab"
+}
+
+case "${1:-}" in
+  start) (($# == 3)) || usage; start "$2" "$3" ;;
+  send) (($# == 3)) || usage; send "$2" "$3" ;;
+  wait) (($# == 2)) || usage; [[ -f "$2/block" ]] || die "unknown tab: $2"; wait_reply "$2" ;;
+  __notify) codex_notify "$2" "$3" ;;
+  *) usage ;;
+esac
