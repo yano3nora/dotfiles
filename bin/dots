@@ -223,6 +223,9 @@ link_all() {
   link_path "$DOTFILES_ROOT/gh/config.yml" "$HOME/.config/gh/config.yml"
   link_path "$DOTFILES_ROOT/ai/AGENTS.md" "$HOME/.codex/AGENTS.md"
   link_path "$DOTFILES_ROOT/ai/AGENTS.md" "$HOME/.claude/CLAUDE.md"
+  # agy は両方を読む。GEMINI.md には Gemini 固有の指示だけを書く。
+  link_path "$DOTFILES_ROOT/ai/AGENTS.md" "$HOME/.gemini/AGENTS.md"
+  link_path "$DOTFILES_ROOT/ai/GEMINI.md" "$HOME/.gemini/GEMINI.md"
   link_agent_skills
   link_chrome_devtools_skills
   link_hunk_skills

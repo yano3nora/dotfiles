@@ -73,6 +73,8 @@ reload
 - VSCode / Ghostty / Rex / LazyGit / leaf / gistan / gh 設定
 - `~/.codex/AGENTS.md` -> `ai/AGENTS.md`
 - `~/.claude/CLAUDE.md` -> `ai/AGENTS.md`
+- `~/.gemini/AGENTS.md` -> `ai/AGENTS.md`
+- `~/.gemini/GEMINI.md` -> `ai/GEMINI.md`
 - `~/.claude/skills/*`, `~/.codex/skills/*` -> `~/git/yano3nora/skills/skills/*` (別 repo の clone)
 
 ## Commands
