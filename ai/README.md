@@ -6,7 +6,8 @@ AI coding agent 向けの個人用グローバル設定を管理する。
 
 Managed files:
 
-- `AGENTS.md` -> `~/.claude/CLAUDE.md` (Claude Code) / `~/.codex/AGENTS.md` (Codex)
+- `AGENTS.md` -> `~/.claude/CLAUDE.md` (Claude Code) / `~/.codex/AGENTS.md` (Codex) / `~/.gemini/AGENTS.md` (Antigravity CLI)
+- `GEMINI.md` -> `~/.gemini/GEMINI.md` (Antigravity CLI)
 - `hunk` 同梱の `hunk-review` skill -> `~/.claude/skills/hunk-review` / `~/.codex/skills/hunk-review`。`hunk skill path` を mise の `latest` 経由で張る
 - `~/git/yano3nora/skills/skills/*/` -> `~/.claude/skills/*` / `~/.codex/skills/*`。別 repo [yano3nora/skills](https://github.com/yano3nora/skills) の clone
     - `~/git/yano3nora/skills/skills/*/scripts/*` -> `~/.local/bin/*`
@@ -39,6 +40,16 @@ dots link
 
 個人の口調・アドバイザーとしての姿勢・成果物出力ルールなど、ツール横断で効かせたい指示をここに書く。
 Agent 固有の設定形式や機能差はそれぞれのファイルに閉じる。
+
+## Antigravity CLI (`agy`)
+
+人間との対話、進行、文書作成を `agy` に任せる。開発は Claude、レビューは Codex に任せる。
+
+- `agy` は `~/.gemini/AGENTS.md` と `~/.gemini/GEMINI.md` を両方読む。`GEMINI.md` に `AGENTS.md` の内容を写さない
+- 分担は `GEMINI.md` だけに書く。理由: `AGENTS.md` は Claude と Codex も読むので、互いに依頼し合うおそれがある
+- model は `/model` で Gemini Neon を選ぶ
+- `~/.gemini/antigravity-cli/settings.json` は repo 管理しない
+- skill は link しない。工程の skill は Claude が使う
 
 ## Codex CLI
 
@@ -191,6 +202,8 @@ Claude が入力待ちになったら macOS のシステム音を鳴らす。対
 ```sh
 readlink ~/.codex/AGENTS.md
 readlink ~/.claude/CLAUDE.md
+readlink ~/.gemini/AGENTS.md
+readlink ~/.gemini/GEMINI.md
 ```
 
 ## My Recommendation

@@ -33,12 +33,14 @@ cask "1password"
 cask "google-chrome"
 cask "docker-desktop"  # 旧 cask 名 "docker" から改名された
 cask "claude"
-# claude-code / codex (CLI) は brew に置かない特別経路。cask の更新ラグで新 model の要求 version に
+# claude-code / codex / agy (Antigravity CLI) は brew に置かない特別経路。cask の更新ラグで新 model の要求 version に
 # 間に合わないため、自動更新つきの公式 installer で ~/.local/bin に入れる:
 #   curl -fsSL https://claude.ai/install.sh | bash
 #   curl -fsSL https://chatgpt.com/codex/install.sh | sh
+#   curl -fsSL https://antigravity.google/cli/install.sh | bash
+# agy の installer は zshrc と zprofile に PATH を追記する。PATH は設定済みで不要なので、実行後に差分を戻す。
 # brew 版が残っていると PATH で /opt/homebrew/bin が ~/.local/bin に勝つ (zsh/zshrc.d/10-tool.zsh) ので、
-# 移行時は brew uninstall --cask claude-code codex を先に行う。
+# 移行時は brew uninstall --cask claude-code codex antigravity-cli を先に行う。
 cask "slack"
 cask "discord"
 cask "tableplus"
